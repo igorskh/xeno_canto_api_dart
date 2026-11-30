@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.5
+## 1.1.7
 
 - Make `loc`, `file` and `fileName` of XenoCantoRecording nullable
 
