@@ -28,7 +28,7 @@ class XenoCantoRecording {
   final String cnt;
 
   /// the name of the locality
-  final String loc;
+  final String? loc;
 
   /// the latitude of the recording in decimal coordinates
   final String? lat;
@@ -55,10 +55,10 @@ class XenoCantoRecording {
   final String url;
 
   /// the URL to the audio file
-  final String file;
+  final String? file;
 
   /// the original file name of the audio file
-  final String fileName;
+  final String? fileName;
 
   /// an object with the urls to the four versions of sonograms
   final XenoCantoRecordingSono sono;
@@ -123,7 +123,7 @@ class XenoCantoRecording {
     required this.grp,
     required this.rec,
     required this.cnt,
-    required this.loc,
+    this.loc,
     this.lat,
     this.lon,
     this.alt,
@@ -132,10 +132,10 @@ class XenoCantoRecording {
     required this.stage,
     required this.method,
     required this.url,
-    required this.file,
+    this.file,
     required this.sono,
     required this.osci,
-    required this.fileName,
+    this.fileName,
     required this.lic,
     required this.q,
     required this.length,

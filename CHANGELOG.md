@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.5
+
+- Make `loc`, `file` and `fileName` of XenoCantoRecording nullable
+
 ## 1.1.4
 - Implement JSON serialization for XenoCantoRecording model
 
