@@ -114,6 +114,13 @@ class XenoCantoRecording {
   /// sample rate
   final String? smp;
 
+  /// fields withheld by xeno-canto, mapped to the reason, e.g.
+  /// `{'file': 'restricted_species'}`
+  final Map<String, String> redactedFields;
+
+  /// whether the audio file is withheld because the species is restricted
+  bool get isAudioRestricted => redactedFields['file'] == 'restricted_species';
+
   XenoCantoRecording({
     required this.id,
     required this.gen,
@@ -152,6 +159,7 @@ class XenoCantoRecording {
     this.dvc,
     this.mic,
     this.smp,
+    this.redactedFields = const {},
   });
 
   factory XenoCantoRecording.fromJson(Map<String, dynamic> json) {
@@ -193,6 +201,9 @@ class XenoCantoRecording {
       mic: json['mic'],
       smp: json['smp'],
       rmk: json['rmk'],
+      redactedFields: Map<String, String>.from(
+        json['_meta']?['redacted_fields'] ?? const {},
+      ),
     );
   }
 
@@ -235,6 +246,8 @@ class XenoCantoRecording {
       'mic': mic,
       'smp': smp,
       'rmk': rmk,
+      if (redactedFields.isNotEmpty)
+        '_meta': {'redacted_fields': redactedFields},
     };
   }
 }

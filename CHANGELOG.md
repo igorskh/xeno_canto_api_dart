@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.8
+
+- Read `_meta.redacted_fields` into XenoCantoRecording and add `isAudioRestricted`
+
 ## 1.1.7
 
 - Make `loc`, `file` and `fileName` of XenoCantoRecording nullable
