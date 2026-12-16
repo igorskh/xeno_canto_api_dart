@@ -1,4 +1,5 @@
 import 'enums.dart';
+import 'xeno_canto_annotation_set.dart';
 import 'xeno_canto_recording_osci.dart';
 import 'xeno_canto_recording_sono.dart';
 
@@ -114,6 +115,9 @@ class XenoCantoRecording {
   /// sample rate
   final String? smp;
 
+  /// annotation set attached to the recording, if any
+  final XenoCantoAnnotationSet? annotationSet;
+
   /// fields withheld by xeno-canto, mapped to the reason, e.g.
   /// `{'file': 'restricted_species'}`
   final Map<String, String> redactedFields;
@@ -159,6 +163,7 @@ class XenoCantoRecording {
     this.dvc,
     this.mic,
     this.smp,
+    this.annotationSet,
     this.redactedFields = const {},
   });
 
@@ -201,6 +206,11 @@ class XenoCantoRecording {
       mic: json['mic'],
       smp: json['smp'],
       rmk: json['rmk'],
+      // the API returns an empty list instead of an object when there is none
+      annotationSet: json['annotation-set'] is! Map
+          ? null
+          : XenoCantoAnnotationSet.fromJson(
+              Map<String, dynamic>.from(json['annotation-set'])),
       redactedFields: Map<String, String>.from(
         json['_meta']?['redacted_fields'] ?? const {},
       ),
@@ -246,6 +256,7 @@ class XenoCantoRecording {
       'mic': mic,
       'smp': smp,
       'rmk': rmk,
+      if (annotationSet != null) 'annotation-set': annotationSet!.toJson(),
       if (redactedFields.isNotEmpty)
         '_meta': {'redacted_fields': redactedFields},
     };

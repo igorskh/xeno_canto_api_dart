@@ -106,6 +106,42 @@ class XenoCantoQuery {
   /// Microphone
   final String? mic;
 
+  /// Annotation: name of the person who created the annotation
+  final String? annAnnotator;
+
+  /// Annotation: user ID of the user who uploaded the annotation set
+  final String? annDir;
+
+  /// Annotation: upper frequency bound in Hz, e.g. `<4000`
+  final String? annFrqHigh;
+
+  /// Annotation: lower frequency bound in Hz, e.g. `>2000`
+  final String? annFrqLow;
+
+  /// Annotation: genus
+  final String? annGen;
+
+  /// Annotation: species
+  final String? annSp;
+
+  /// Annotation: subspecies
+  final String? annSsp;
+
+  /// Annotation: sound type
+  final XenoCantoType? annType;
+
+  /// Annotation: sex of the animal
+  final XenoCantoSex? annSex;
+
+  /// Annotation: life stage of the animal
+  final XenoCantoStage? annStage;
+
+  /// Annotation: upload date of the annotation set
+  final String? annSince;
+
+  /// Annotation: annotation-related remarks
+  final String? annRmk;
+
   String asQueryString() {
     List<String> result = [];
 
@@ -162,6 +198,27 @@ class XenoCantoQuery {
     if (dvc != null && dvc!.isNotEmpty) result.add('dvc:"$dvc"');
     if (mic != null && mic!.isNotEmpty) result.add('mic:"$mic"');
 
+    if (annAnnotator != null && annAnnotator!.isNotEmpty) {
+      result.add('ann_ann:"$annAnnotator"');
+    }
+    if (annDir != null && annDir!.isNotEmpty) result.add('ann_dir:"$annDir"');
+    if (annFrqHigh != null && annFrqHigh!.isNotEmpty) {
+      result.add('ann_frq_high:"$annFrqHigh"');
+    }
+    if (annFrqLow != null && annFrqLow!.isNotEmpty) {
+      result.add('ann_frq_low:"$annFrqLow"');
+    }
+    if (annGen != null && annGen!.isNotEmpty) result.add('ann_gen:"$annGen"');
+    if (annSp != null && annSp!.isNotEmpty) result.add('ann_sp:"$annSp"');
+    if (annSsp != null && annSsp!.isNotEmpty) result.add('ann_ssp:"$annSsp"');
+    if (annType != null) result.add('ann_type:"${annType!.name}"');
+    if (annSex != null) result.add('ann_sex:"${annSex!.name}"');
+    if (annStage != null) result.add('ann_stage:"${annStage!.name}"');
+    if (annSince != null && annSince!.isNotEmpty) {
+      result.add('ann_since:"$annSince"');
+    }
+    if (annRmk != null && annRmk!.isNotEmpty) result.add('ann_rmk:"$annRmk"');
+
     return result.join('+');
   }
 
@@ -201,5 +258,17 @@ class XenoCantoQuery {
     this.colyear,
     this.dvc,
     this.mic,
+    this.annAnnotator,
+    this.annDir,
+    this.annFrqHigh,
+    this.annFrqLow,
+    this.annGen,
+    this.annSp,
+    this.annSsp,
+    this.annType,
+    this.annSex,
+    this.annStage,
+    this.annSince,
+    this.annRmk,
   });
 }

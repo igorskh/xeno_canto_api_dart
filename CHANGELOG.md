@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0
+
+- Add `annotationSet` (`annotation-set`) to XenoCantoRecording with `XenoCantoAnnotationSet`, `XenoCantoAnnotation` and `XenoCantoOriginalSetMetadata` models
+- Add annotation search tags to XenoCantoQuery: `annAnnotator` (`ann_ann`), `annDir`, `annFrqHigh`, `annFrqLow`, `annGen`, `annSp`, `annSsp`, `annType`, `annSex`, `annStage`, `annSince`, `annRmk`
+
 ## 1.1.8
 
 - Read `_meta.redacted_fields` into XenoCantoRecording and add `isAudioRestricted`
